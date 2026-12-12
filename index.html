@@ -45,6 +45,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 img,svg{display:block}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* degradê animado só nos destaques principais (hero e títulos de seção) */
+.grad-anim{background:linear-gradient(92deg,#E11D48,#F43F5E,#FB7185,#F43F5E,#E11D48);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradShift 7s ease-in-out infinite}
 
 /* ---------- marca ---------- */
 .brand{display:inline-flex;align-items:center;gap:10px;font-family:"Sora",sans-serif;font-weight:800;font-size:1.22rem;letter-spacing:-.02em}
@@ -460,7 +462,7 @@ section{padding:72px 0}
     <div class="hero-grid">
       <div>
         <span class="pill anim-in"><span class="dot"></span>15 dias grátis &middot; sem cartão</span>
-        <h1 class="anim-in" style="--d:.08s">Sua obra organizada, <span class="grad-text">do canteiro ao caixa.</span></h1>
+        <h1 class="anim-in" style="--d:.08s">Sua obra organizada, <span class="grad-text grad-anim">do canteiro ao caixa.</span></h1>
         <p class="sub anim-in" style="--d:.16s">Chega de caderno perdido e conta feita de cabeça. O <strong>MestrePRO</strong> junta <strong>obras, equipe, ponto e dinheiro</strong> num lugar só — na palma da mão, direto da obra.</p>
         <div class="hero-ctas anim-in" style="--d:.24s">
           <a class="btn btn-primary" href="https://mestredeobraspro.lovable.app" target="_blank" rel="noopener">Começar teste grátis
@@ -590,7 +592,7 @@ section{padding:72px 0}
   <div class="wrap">
     <div class="sec-head center reveal rv-blur">
       <span class="eyebrow">Recursos</span>
-      <h2>Tudo que a obra precisa, <span class="grad-text">num lugar só</span></h2>
+      <h2>Tudo que a obra precisa, <span class="grad-text grad-anim">num lugar só</span></h2>
       <p>Oito frentes da obra organizadas no mesmo sistema, sem planilha espalhada e sem papel perdido.</p>
     </div>
     <div class="feat-grid" id="featGrid"></div>
@@ -661,7 +663,7 @@ section{padding:72px 0}
     <div class="trial-box reveal rv-zoom">
       <div class="trial-head">
         <span class="trial-pill"><span class="dot"></span>Teste grátis</span>
-        <h3>Nos 15 dias grátis <span class="grad-text">você usa de verdade</span></h3>
+        <h3>Nos 15 dias grátis <span class="grad-text grad-anim">você usa de verdade</span></h3>
       </div>
       <ul class="trial-grid">
         <li class="trial-item">
