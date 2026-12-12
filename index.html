@@ -368,8 +368,10 @@ section{padding:72px 0}
 .foot-legal{margin-top:18px;font-size:.85rem;color:#7C828F;text-align:center}
 
 /* barra fixa celular */
-.sticky-cta{position:fixed;left:12px;width:calc(100% - 24px);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:9999;background:radial-gradient(120% 160% at 0% 0%,rgba(225,29,72,.34),transparent 55%),linear-gradient(150deg,rgba(29,33,43,.96),rgba(15,17,21,.96));backdrop-filter:blur(12px);border:1px solid rgba(244,63,94,.4);border-radius:24px;padding:12px;display:flex;align-items:center;gap:12px;color:#fff;box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);transform:translateY(140%) translateZ(0);will-change:transform;transition:transform .45s cubic-bezier(.3,.9,.3,1.15)}
-.sticky-cta.show{transform:translateY(0) translateZ(0)}
+.sticky-cta{position:fixed;left:12px;width:calc(100% - 24px);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:9999;background:radial-gradient(120% 160% at 0% 0%,rgba(225,29,72,.34),transparent 55%),linear-gradient(150deg,rgba(29,33,43,.96),rgba(15,17,21,.96));backdrop-filter:blur(12px);border:1px solid rgba(244,63,94,.4);border-radius:24px;padding:12px;display:flex;align-items:center;gap:12px;color:#fff;box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);transform:translateY(140%) translateZ(0);opacity:0;pointer-events:none;will-change:transform,opacity;transition:transform .45s cubic-bezier(.3,.9,.3,1.15),opacity .35s ease}
+.sticky-cta.show{transform:translateY(0) translateZ(0);opacity:1;pointer-events:auto}
+/* no rodapé o flutuante some (fade + desce) p/ não cobrir o formulário; volta ao sair do rodapé */
+.sticky-cta.show.at-footer{transform:translateY(140%) translateZ(0);opacity:0;pointer-events:none}
 .sticky-logo{width:48px;height:48px;border-radius:15px;object-fit:cover;flex:none;box-shadow:0 10px 24px rgba(225,29,72,.5)}
 .sticky-cta .txt{flex:1;min-width:0}
 .sticky-cta b{display:block;font-family:"Sora",sans-serif;font-size:.98rem;line-height:1.2;letter-spacing:-.01em}
@@ -953,6 +955,12 @@ var hero = document.querySelector('.hero');
 new IntersectionObserver(function(entries){
   sticky.classList.toggle('show', !entries[0].isIntersecting);
 },{threshold:0}).observe(hero);
+var footer = document.querySelector('.site-footer');
+if(footer){
+  new IntersectionObserver(function(entries){
+    sticky.classList.toggle('at-footer', entries[0].isIntersecting);
+  },{threshold:0}).observe(footer);
+}
 </script>
 </body>
 </html>
