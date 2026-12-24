@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mestrepro.ofertadodia.trade/sitemap.xml
